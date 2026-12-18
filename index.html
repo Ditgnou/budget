@@ -250,8 +250,8 @@ var dl=function(s){return toDate(s).toLocaleDateString('fr-FR',{day:'numeric',mo
 var dlong=function(s){return toDate(s).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'});};
 var nf0=new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR',maximumFractionDigits:0});
 var nf2=new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR',minimumFractionDigits:2,maximumFractionDigits:2});
-var money=function(v){var a=Math.abs(v);return (a<100&&Math.abs(a-Math.round(a))>0.004)?nf2.format(v):nf0.format(v);};
-var signed=function(v){return (v>0.5?'+':v<-0.5?'\u2212':'')+money(Math.abs(v));};
+var money=function(v){var a=Math.abs(v);return (Math.abs(a-Math.round(a))>0.004)?nf2.format(v):nf0.format(v);};
+var signed=function(v){return (v>0.004?'+':v<-0.004?'\u2212':'')+money(Math.abs(v));};
 var kfmt=function(v){return v>=1000?(Math.round(v/100)/10).toString().replace('.',',')+' k\u20ac':Math.round(v)+' \u20ac';};
 var niceMax=function(v){var p=Math.pow(10,Math.floor(Math.log10(v)));var m=v/p;var nm=m<=1?1:m<=2?2:m<=2.5?2.5:m<=5?5:10;return nm*p;};
 var uid=function(){return 't'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);};
